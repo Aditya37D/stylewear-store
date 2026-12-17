@@ -4,7 +4,7 @@ let accessToken=null;
 const money=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n||0);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function api(path,options={}){
- const response=await fetch(cfg.url.replace(/\\/$/,"")+path,{...options,headers:{apikey:cfg.anonKey,Authorization:"Bearer "+accessToken,"Content-Type":"application/json",...(options.headers||{})}});
+ const response=await fetch((cfg.url.endsWith("/")?cfg.url.slice(0,-1):cfg.url)+path,{...options,headers:{apikey:cfg.anonKey,Authorization:"Bearer "+accessToken,"Content-Type":"application/json",...(options.headers||{})}});
  const data=response.status===204?null:await response.json().catch(()=>null);
  if(!response.ok)throw new Error(data?.message||data?.msg||"Permintaan gagal.");
  return data;
@@ -15,7 +15,7 @@ $("login-form").addEventListener("submit",async e=>{
  $("login-message").textContent="";
  try{
   if(!cfg.url||!cfg.anonKey||cfg.url.includes("PASTE_"))throw new Error("Konfigurasi Supabase belum diisi.");
-  const login=await fetch(cfg.url.replace(/\\/$/,"")+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"Content-Type":"application/json",apikey:cfg.anonKey},body:JSON.stringify({email:$("login-email").value.trim(),password:$("login-password").value})});
+  const login=await fetch((cfg.url.endsWith("/")?cfg.url.slice(0,-1):cfg.url)+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"Content-Type":"application/json",apikey:cfg.anonKey},body:JSON.stringify({email:$("login-email").value.trim(),password:$("login-password").value})});
   const session=await login.json();if(!login.ok)throw new Error(session.msg||session.message||"Email atau password salah.");
   accessToken=session.access_token;
   await api("/rest/v1/rpc/stylewear_admin_is_authorized",{method:"POST",body:"{}"}).then(ok=>{if(ok!==true)throw new Error("Akun ini belum diberi akses admin. Tambahkan UID akun ke tabel stylewear_admins.");});
