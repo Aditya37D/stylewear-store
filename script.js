@@ -1,10 +1,10 @@
 const products = [
- {id:1,name:"Basic Cotton Shirt",category:"Atasan",price:65000,size:"M / L",condition:"Sangat baik",desc:"Kemeja kasual warna netral.",image:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=80"},
- {id:2,name:"Classic Denim",category:"Bawahan",price:85000,size:"30 / 32",condition:"Baik",desc:"Celana denim untuk gaya harian.",image:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80"},
- {id:3,name:"Everyday Outer",category:"Outerwear",price:95000,size:"L",condition:"Sangat baik",desc:"Outer simpel dan mudah dipadukan.",image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80"},
- {id:4,name:"Relaxed T-Shirt",category:"Atasan",price:45000,size:"M / XL",condition:"Baik",desc:"Kaos santai untuk aktivitas sehari-hari.",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80"},
- {id:5,name:"Straight Trousers",category:"Bawahan",price:75000,size:"30 / 31",condition:"Baik",desc:"Celana potongan straight yang simpel.",image:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=700&q=80"},
- {id:6,name:"Casual Jacket",category:"Outerwear",price:110000,size:"L / XL",condition:"Sangat baik",desc:"Jaket kasual untuk tampilan berlapis.",image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"}
+ {id:1,name:"Basic Cotton Shirt",category:"Atasan",price:65000,size:"XXXL / 4XL / 5XL",condition:"Sangat baik",desc:"Kemeja kasual dengan pilihan ukuran besar.",image:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=80"},
+ {id:2,name:"Classic Denim",category:"Bawahan",price:85000,size:"XXXL / 4XL / 5XL",condition:"Baik",desc:"Celana denim untuk gaya harian, ukuran besar.",image:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80"},
+ {id:3,name:"Everyday Outer",category:"Outerwear",price:95000,size:"XXXL / 4XL / 5XL",condition:"Sangat baik",desc:"Outer simpel dengan pilihan ukuran besar.",image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80"},
+ {id:4,name:"Relaxed T-Shirt",category:"Atasan",price:45000,size:"XXXL / 4XL / 5XL",condition:"Baik",desc:"Kaos santai ukuran besar untuk aktivitas sehari-hari.",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80"},
+ {id:5,name:"Straight Trousers",category:"Bawahan",price:75000,size:"XXXL / 4XL / 5XL",condition:"Baik",desc:"Celana potongan straight untuk ukuran besar.",image:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=700&q=80"},
+ {id:6,name:"Casual Jacket",category:"Outerwear",price:110000,size:"XXXL / 4XL / 5XL",condition:"Sangat baik",desc:"Jaket kasual ukuran besar untuk tampilan berlapis.",image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"}
 ];
 let cart = [];
 const rupiah = value => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(value);
