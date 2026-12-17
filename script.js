@@ -48,7 +48,7 @@ document.getElementById("cart-close").addEventListener("click",()=>toggleCart(fa
 overlay.addEventListener("click",()=>toggleCart(false));
 document.getElementById("checkout-button").addEventListener("click",()=>{
  if(!cart.length){alert("Keranjang masih kosong. Pilih produk terlebih dahulu.");return;}
- toggleCart(false);checkoutStatus.textContent="";toggleCheckout(true);
+ toggleCart(false);checkoutStatus.textContent="";checkoutStatus.className="checkout-status";const orderButton=document.getElementById("place-order-button");orderButton.disabled=false;orderButton.textContent="Buat pesanan";toggleCheckout(true);
 });
 document.getElementById("checkout-close").addEventListener("click",()=>toggleCheckout(false));
 checkoutOverlay.addEventListener("click",event=>{if(event.target===checkoutOverlay)toggleCheckout(false);});
