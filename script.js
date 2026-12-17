@@ -1,8 +1,8 @@
 const products = [
- {id:1,name:"Kaos Wrangler Sahara",category:"Kaos",price:100000,size:"Konfirmasi ukuran",condition:"Cek kondisi",desc:"Kaos warna abu-abu gelap dengan grafis Wrangler Sahara dan ilustrasi jeep.",image:"images/produk-1.jpeg"},
- {id:2,name:"Kaos Donald Duck",category:"Kaos",price:95000,size:"Konfirmasi ukuran",condition:"Cek kondisi",desc:"Kaos putih dengan gambar karakter Donald Duck di bagian depan.",image:"images/produk-2.jpeg"},
- {id:3,name:"Kaos Cat Hoodie",category:"Kaos",price:105000,size:"Konfirmasi ukuran",condition:"Cek kondisi",desc:"Kaos putih dengan ilustrasi kucing mengenakan hoodie.",image:"images/produk-3.jpeg"},
- {id:4,name:"Kaos Quiksilver",category:"Kaos",price:110000,size:"Konfirmasi ukuran",condition:"Cek kondisi",desc:"Kaos warna biru navy dengan logo Quiksilver kecil di bagian depan.",image:"images/produk-4.jpeg"}
+ {id:1,name:"Kaos Wrangler Sahara",category:"Kaos",price:100000,size:"Konfirmasi ukuran",condition:"Cek kondisi",desc:"Kaos warna abu-abu gelap dengan grafis Wrangler Sahara dan ilustrasi jeep.",image:"images/produk-1.jpg"},
+ {id:2,name:"Kaos Donald Duck",category:"Kaos",price:95000,size:"Konfirmasi ukuran",condition:"Cek kondisi",desc:"Kaos putih dengan gambar karakter Donald Duck di bagian depan.",image:"images/produk-2.jpg"},
+ {id:3,name:"Kaos Cat Hoodie",category:"Kaos",price:105000,size:"Konfirmasi ukuran",condition:"Cek kondisi",desc:"Kaos putih dengan ilustrasi kucing mengenakan hoodie.",image:"images/produk-3.jpg"},
+ {id:4,name:"Kaos Quiksilver",category:"Kaos",price:110000,size:"Konfirmasi ukuran",condition:"Cek kondisi",desc:"Kaos warna biru navy dengan logo Quiksilver kecil di bagian depan.",image:"images/produk-4.jpg"}
 ];
 let cart = [];
 const rupiah = value => value == null ? "Konfirmasi harga" : new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(value);
