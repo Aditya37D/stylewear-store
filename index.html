@@ -9,20 +9,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="supabase-config.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <a class="logo" href="#home">style<span>wear.</span></a>
     <nav>
-      <a href="#home">Beranda</a>
-      <a href="#produk">Koleksi</a>
-      <a href="#tentang">Tentang</a>
-      <a href="#ulasan">Ulasan</a>
+      <a href="#home">Beranda</a><a href="#produk">Koleksi</a><a href="#tentang">Tentang</a><a href="#ulasan">Ulasan</a>
     </nav>
     <button class="cart-button" id="cart-toggle" aria-label="Buka keranjang">Keranjang <span id="cart-count">0</span></button>
   </header>
-
   <main>
     <section class="hero" id="home">
       <div class="hero-copy">
@@ -36,58 +33,34 @@
         <div class="image-note">Pilih dengan nyaman.<br>Pakai dengan percaya diri.</div>
       </div>
     </section>
-
     <section class="intro-strip" id="tentang">
       <span>STYLEWEAR / ABOUT US</span>
       <p>StyleWear menyediakan pilihan pakaian kasual plus size pria, khususnya bagi konsumen dengan berat badan di atas 100 kg. Ukuran setiap produk perlu dikonfirmasi agar sesuai dengan ukuran tubuh pembeli.</p>
     </section>
-
     <section class="products-section" id="produk">
-      <div class="section-heading">
-        <div><p class="eyebrow">OUR SELECTION</p><h2>Koleksi pilihan</h2></div>
-        <p>Empat pilihan kaos dari foto produk yang dikirim. Harga dan ukuran detail akan diperbarui setelah dikonfirmasi.</p>
-      </div>
+      <div class="section-heading"><div><p class="eyebrow">OUR SELECTION</p><h2>Koleksi pilihan</h2></div><p>Empat pilihan kaos dari foto produk yang dikirim. Harga dan ukuran detail akan diperbarui setelah dikonfirmasi.</p></div>
       <div class="filter-row">
-        <button class="filter active" data-category="Semua">Semua</button>
-        <button class="filter" data-category="Kaos">Kaos</button>
-        <button class="filter" data-category="Bawahan">Bawahan</button>
-        <button class="filter" data-category="Outerwear">Outerwear</button>
+        <button class="filter active" data-category="Semua">Semua</button><button class="filter" data-category="Kaos">Kaos</button><button class="filter" data-category="Bawahan">Bawahan</button><button class="filter" data-category="Outerwear">Outerwear</button>
       </div>
       <div class="product-grid" id="product-grid"></div>
     </section>
-
     <section class="promise">
       <div><span>01</span><h3>Dikurasi</h3><p>Produk dipilih dengan memperhatikan kondisi dan kelayakannya.</p></div>
       <div><span>02</span><h3>Transparan</h3><p>Informasi produk dan kondisi ditampilkan sebelum pembelian.</p></div>
       <div><span>03</span><h3>Terjangkau</h3><p>Pilihan pakaian plus size dengan informasi produk yang jelas.</p></div>
     </section>
-
     <section class="review-section" id="ulasan">
-      <div class="section-heading">
-        <div><p class="eyebrow">CUSTOMER VOICE</p><h2>Ulasan pelanggan</h2></div>
-        <p>Bagikan pendapatmu tentang pengalaman melihat koleksi StyleWear.</p>
-      </div>
+      <div class="section-heading"><div><p class="eyebrow">CUSTOMER VOICE</p><h2>Ulasan pelanggan</h2></div><p>Bagikan pendapatmu tentang pengalaman melihat koleksi StyleWear.</p></div>
       <form id="review-form" class="review-form">
         <input id="review-name" type="text" placeholder="Nama kamu" maxlength="40" required>
-        <select id="review-rating" aria-label="Rating" required>
-          <option value="5">★★★★★ - Sangat baik</option>
-          <option value="4">★★★★☆ - Baik</option>
-          <option value="3">★★★☆☆ - Cukup</option>
-          <option value="2">★★☆☆☆ - Kurang</option>
-          <option value="1">★☆☆☆☆ - Buruk</option>
-        </select>
+        <select id="review-rating" aria-label="Rating" required><option value="5">★★★★★ - Sangat baik</option><option value="4">★★★★☆ - Baik</option><option value="3">★★★☆☆ - Cukup</option><option value="2">★★☆☆☆ - Kurang</option><option value="1">★☆☆☆☆ - Buruk</option></select>
         <textarea id="review-message" placeholder="Tulis ulasan atau saran..." maxlength="300" required></textarea>
         <button class="primary-button" type="submit">Kirim ulasan</button>
       </form>
       <div id="review-list" class="review-list"></div>
     </section>
   </main>
-
-  <footer>
-    <a class="logo" href="#home">style<span>wear.</span></a>
-    <p>Selected fashion for everyday wear.</p>
-    <small>© 2026 StyleWear. Prototype toko online untuk simulasi.</small>
-  </footer>
+  <footer><a class="logo" href="#home">style<span>wear.</span></a><p>Selected fashion for everyday wear.</p><small>© 2026 StyleWear. Prototype toko online.</small></footer>
 
   <div class="cart-overlay" id="cart-overlay"></div>
   <aside class="cart-panel" id="cart-panel" aria-label="Keranjang belanja">
@@ -95,9 +68,25 @@
     <div id="cart-items" class="cart-items"><p class="empty-cart">Keranjang masih kosong.</p></div>
     <div class="cart-bottom">
       <div class="cart-total"><span>Total</span><strong id="cart-total">Rp0</strong></div>
-      <button class="primary-button checkout-button" id="checkout-button">Lanjut simulasi checkout</button>
-      <small>Checkout ini hanya simulasi, belum memproses pembayaran sungguhan.</small>
+      <button class="primary-button checkout-button" id="checkout-button">Lanjut ke checkout</button>
+      <small>Pesanan akan disimpan ke database setelah Supabase dihubungkan.</small>
     </div>
   </aside>
+
+  <div class="checkout-overlay" id="checkout-overlay">
+    <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <div class="checkout-heading"><div><p class="eyebrow">STYLEWEAR ORDER</p><h2 id="checkout-title">Detail pemesanan</h2></div><button type="button" id="checkout-close" aria-label="Tutup">✕</button></div>
+      <div id="checkout-summary" class="checkout-summary"></div>
+      <form id="checkout-form" class="checkout-form">
+        <label>Nama lengkap<input id="customer-name" type="text" maxlength="100" autocomplete="name" required placeholder="Nama penerima"></label>
+        <label>Nomor HP / WhatsApp<input id="customer-phone" type="tel" maxlength="25" autocomplete="tel" required placeholder="08xxxxxxxxxx"></label>
+        <label>Alamat lengkap<textarea id="customer-address" rows="3" maxlength="500" autocomplete="street-address" required placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota, kode pos"></textarea></label>
+        <label>Metode pembayaran<select id="payment-method" required><option value="COD">COD (Bayar saat barang diterima)</option><option value="TRANSFER">Transfer manual (konfirmasi admin)</option></select></label>
+        <p class="checkout-note">Ini prototype. Pilihan transfer belum terhubung ke payment gateway. Admin perlu mengonfirmasi pesanan secara manual.</p>
+        <button class="primary-button checkout-submit" id="place-order-button" type="submit">Buat pesanan</button>
+        <p id="checkout-status" class="checkout-status" role="status"></p>
+      </form>
+    </section>
+  </div>
 </body>
 </html>
