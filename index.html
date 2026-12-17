@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StyleWear - pilihan pakaian kasual yang layak pakai dengan harga terjangkau.">
+  <title>StyleWear | Selected Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#home">style<span>wear.</span></a>
+    <nav>
+      <a href="#home">Beranda</a>
+      <a href="#produk">Koleksi</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#ulasan">Ulasan</a>
+    </nav>
+    <button class="cart-button" id="cart-toggle" aria-label="Buka keranjang">Keranjang <span id="cart-count">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">SELECTED FASHION · EVERYDAY STYLE</p>
+        <h1>Temukan gaya yang<br><em>pas untukmu.</em></h1>
+        <p class="hero-text">Pilihan pakaian kasual yang dikurasi dengan memperhatikan kondisi, kenyamanan, dan harga.</p>
+        <a class="primary-button" href="#produk">Lihat koleksi <span>↗</span></a>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=85" alt="Koleksi pakaian kasual">
+        <div class="image-note">Pilih dengan nyaman.<br>Pakai dengan percaya diri.</div>
+      </div>
+    </section>
+
+    <section class="intro-strip" id="tentang">
+      <span>STYLEWEAR / ABOUT US</span>
+      <p>Bukan soal merek, tapi soal menemukan pakaian yang masih layak, nyaman, dan cocok dengan gaya sehari-hari.</p>
+    </section>
+
+    <section class="products-section" id="produk">
+      <div class="section-heading">
+        <div><p class="eyebrow">OUR SELECTION</p><h2>Koleksi pilihan</h2></div>
+        <p>Temukan item favoritmu dari pilihan yang tersedia.</p>
+      </div>
+      <div class="filter-row">
+        <button class="filter active" data-category="Semua">Semua</button>
+        <button class="filter" data-category="Atasan">Atasan</button>
+        <button class="filter" data-category="Bawahan">Bawahan</button>
+        <button class="filter" data-category="Outerwear">Outerwear</button>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section class="promise">
+      <div><span>01</span><h3>Dikurasi</h3><p>Produk dipilih dengan memperhatikan kondisi dan kelayakannya.</p></div>
+      <div><span>02</span><h3>Transparan</h3><p>Informasi produk dan kondisi ditampilkan sebelum pembelian.</p></div>
+      <div><span>03</span><h3>Terjangkau</h3><p>Pilihan gaya kasual dengan harga yang ramah di kantong.</p></div>
+    </section>
+
+    <section class="review-section" id="ulasan">
+      <div class="section-heading">
+        <div><p class="eyebrow">CUSTOMER VOICE</p><h2>Ulasan pelanggan</h2></div>
+        <p>Bagikan pendapatmu tentang pengalaman melihat koleksi StyleWear.</p>
+      </div>
+      <form id="review-form" class="review-form">
+        <input id="review-name" type="text" placeholder="Nama kamu" maxlength="40" required>
+        <select id="review-rating" aria-label="Rating" required>
+          <option value="5">★★★★★ - Sangat baik</option>
+          <option value="4">★★★★☆ - Baik</option>
+          <option value="3">★★★☆☆ - Cukup</option>
+          <option value="2">★★☆☆☆ - Kurang</option>
+          <option value="1">★☆☆☆☆ - Buruk</option>
+        </select>
+        <textarea id="review-message" placeholder="Tulis ulasan atau saran..." maxlength="300" required></textarea>
+        <button class="primary-button" type="submit">Kirim ulasan</button>
+      </form>
+      <div id="review-list" class="review-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="logo" href="#home">style<span>wear.</span></a>
+    <p>Selected fashion for everyday wear.</p>
+    <small>© 2026 StyleWear. Prototype toko online untuk simulasi.</small>
+  </footer>
+
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-panel" id="cart-panel" aria-label="Keranjang belanja">
+    <div class="cart-head"><h2>Keranjang</h2><button id="cart-close" aria-label="Tutup">✕</button></div>
+    <div id="cart-items" class="cart-items"><p class="empty-cart">Keranjang masih kosong.</p></div>
+    <div class="cart-bottom">
+      <div class="cart-total"><span>Total</span><strong id="cart-total">Rp0</strong></div>
+      <button class="primary-button checkout-button" id="checkout-button">Lanjut simulasi checkout</button>
+      <small>Checkout ini hanya simulasi, belum memproses pembayaran sungguhan.</small>
+    </div>
+  </aside>
+</body>
+</html>
