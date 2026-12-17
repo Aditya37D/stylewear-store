@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | StyleWear</title><link rel="stylesheet" href="admin.css">
+<script src="supabase-config.js" defer></script><script src="admin.js" defer></script>
+</head>
+<body>
+<header class="admin-top"><a href="index.html" class="brand">style<span>wear.</span> <small>ADMIN</small></a><button id="logout-button" class="button light hidden">Keluar</button></header>
+<main class="admin-wrap">
+<section id="login-view" class="login-card">
+<p class="eyebrow">STYLEWEAR MANAGEMENT</p><h1>Login Admin</h1><p class="muted">Masuk menggunakan akun admin yang sudah didaftarkan di Supabase.</p>
+<form id="login-form">
+<label>Email<input id="login-email" type="email" required autocomplete="username" placeholder="admin@email.com"></label>
+<label>Password<input id="login-password" type="password" required autocomplete="current-password" placeholder="Password admin"></label>
+<button class="button primary" id="login-submit">Masuk ke Dashboard</button><p id="login-message" class="message" role="status"></p>
+</form></section>
+<section id="dashboard-view" class="hidden">
+<div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Dashboard Admin</h1><p class="muted">Kelola pesanan dan ulasan pelanggan StyleWear.</p></div><button id="refresh-button" class="button light">Muat ulang</button></div>
+<div class="stats">
+<article class="stat"><span>Total pesanan</span><strong id="stat-orders">0</strong></article>
+<article class="stat"><span>Menunggu konfirmasi</span><strong id="stat-pending">0</strong></article>
+<article class="stat"><span>Total nilai pesanan</span><strong id="stat-sales">Rp0</strong></article>
+<article class="stat"><span>Ulasan pelanggan</span><strong id="stat-reviews">0</strong></article>
+</div>
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">ORDER MANAGEMENT</p><h2>Daftar Pesanan</h2></div></div><div id="orders-container" class="table-wrap"><p class="muted">Memuat pesanan...</p></div></section>
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">CUSTOMER VOICE</p><h2>Ulasan Pelanggan</h2></div></div><div id="reviews-container" class="reviews-admin"><p class="muted">Memuat ulasan...</p></div></section>
+</section>
+</main>
+<footer>StyleWear Admin · Halaman khusus pengelola toko</footer>
+</body></html>
