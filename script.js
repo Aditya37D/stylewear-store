@@ -90,17 +90,28 @@ checkoutForm.addEventListener("submit",async event=>{
  }
 });
 
-function loadReviews(){
- const reviews=JSON.parse(localStorage.getItem("stylewear-reviews")||"[]");
- const list=document.getElementById("review-list");
- list.innerHTML=reviews.length?reviews.map(r=>`<article class="review-card"><strong>${escapeHTML(r.name)}</strong><div class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</div><p>${escapeHTML(r.message)}</p></article>`).join(""):'<p class="empty-reviews">Belum ada ulasan. Jadilah yang pertama memberikan masukan.</p>';
-}
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
-document.getElementById("review-form").addEventListener("submit",event=>{
+async function loadReviews(){
+ const list=document.getElementById("review-list");
+ const config=window.SUPABASE_CONFIG||{};
+ if(!config.url||!config.anonKey){list.innerHTML='<p class="empty-reviews">Ulasan belum tersedia.</p>';return;}
+ try{
+  const response=await fetch(config.url.replace(/\\/$/,"")+"/rest/v1/reviews?select=id,display_name,rating,message,created_at&order=created_at.desc&limit=30",{headers:{"apikey":config.anonKey,"Authorization":"Bearer "+config.anonKey}});
+  if(!response.ok)throw new Error("Gagal memuat ulasan.");
+  const reviews=await response.json();
+  list.innerHTML=reviews.length?reviews.map(r=>`<article class="review-card"><strong>${escapeHTML(r.display_name)}</strong><div class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</div><p>${escapeHTML(r.message)}</p><small>${new Date(r.created_at).toLocaleDateString("id-ID")}</small></article>`).join(""):'<p class="empty-reviews">Belum ada ulasan. Jadilah yang pertama memberikan masukan.</p>';
+ }catch(error){list.innerHTML='<p class="empty-reviews">Ulasan belum dapat dimuat. Coba muat ulang halaman.</p>';}
+}
+document.getElementById("review-form").addEventListener("submit",async event=>{
  event.preventDefault();
- const reviews=JSON.parse(localStorage.getItem("stylewear-reviews")||"[]");
- reviews.unshift({name:document.getElementById("review-name").value.trim(),rating:Number(document.getElementById("review-rating").value),message:document.getElementById("review-message").value.trim()});
- localStorage.setItem("stylewear-reviews",JSON.stringify(reviews.slice(0,30)));
- event.target.reset();loadReviews();alert("Terima kasih! Ulasan tersimpan di browser ini.");
+ const form=event.currentTarget,button=form.querySelector("button[type=submit]"),config=window.SUPABASE_CONFIG||{};
+ const review={display_name:document.getElementById("review-name").value.trim(),rating:Number(document.getElementById("review-rating").value),message:document.getElementById("review-message").value.trim()};
+ button.disabled=true;button.textContent="Mengirim...";
+ try{
+  const response=await fetch(config.url.replace(/\\/$/,"")+"/rest/v1/reviews",{method:"POST",headers:{"Content-Type":"application/json","Prefer":"return=minimal","apikey":config.anonKey,"Authorization":"Bearer "+config.anonKey},body:JSON.stringify(review)});
+  if(!response.ok){const err=await response.json();throw new Error(err.message||"Ulasan gagal dikirim.");}
+  form.reset();await loadReviews();alert("Terima kasih! Ulasan berhasil dikirim dan bisa dilihat pengunjung lain.");
+ }catch(error){alert("Ulasan gagal dikirim: "+error.message);}
+ finally{button.disabled=false;button.textContent="Kirim ulasan";}
 });
 renderProducts();renderCart();loadReviews();
