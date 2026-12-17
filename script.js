@@ -5,8 +5,12 @@ const products = [
  {id:4,name:"Kaos Quiksilver",category:"Kaos",price:110000,size:"Konfirmasi ukuran",condition:"Cek kondisi",desc:"Kaos warna biru navy dengan logo Quiksilver kecil di bagian depan.",image:"images/produk-4.jpg"}
 ];
 let cart = [];
-const rupiah = value => value == null ? "Konfirmasi harga" : new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(value);
+const rupiah = value => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(value);
 const productGrid = document.getElementById("product-grid");
+const checkoutOverlay = document.getElementById("checkout-overlay");
+const checkoutForm = document.getElementById("checkout-form");
+const checkoutStatus = document.getElementById("checkout-status");
+
 function renderProducts(category="Semua"){
  const shown = category==="Semua" ? products : products.filter(p=>p.category===category);
  productGrid.innerHTML = shown.map(p=>`<article class="product-card"><div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="condition-tag">${p.condition}</span></div><div class="product-info"><div class="product-meta"><span>${p.category}</span><span>Ukuran: ${p.size}</span></div><h3>${p.name}</h3><p class="product-desc">${p.desc}</p><div class="product-bottom"><span class="price">${rupiah(p.price)}</span><button class="add-button" data-add="${p.id}">+ Keranjang</button></div></div></article>`).join("");
@@ -17,8 +21,7 @@ document.querySelectorAll(".filter").forEach(button=>button.addEventListener("cl
 }));
 function renderCart(){
  document.getElementById("cart-count").textContent=cart.reduce((sum,item)=>sum+item.qty,0);
- const knownTotal=cart.every(item=>item.price!==null);
- document.getElementById("cart-total").textContent=knownTotal?rupiah(cart.reduce((sum,item)=>sum+item.price*item.qty,0)):"Konfirmasi harga";
+ document.getElementById("cart-total").textContent=rupiah(cart.reduce((sum,item)=>sum+item.price*item.qty,0));
  const container=document.getElementById("cart-items");
  if(!cart.length){container.innerHTML='<p class="empty-cart">Keranjang masih kosong.</p>';return;}
  container.innerHTML=cart.map(item=>`<div class="cart-item"><img src="${item.image}" alt=""><div><h4>${item.name}</h4><p>${rupiah(item.price)}</p><div class="quantity"><button data-change="${item.id}" data-delta="-1">−</button><span>${item.qty}</span><button data-change="${item.id}" data-delta="1">+</button></div></div><button class="remove-item" data-remove="${item.id}">Hapus</button></div>`).join("");
@@ -36,22 +39,63 @@ document.getElementById("cart-items").addEventListener("click",event=>{
 });
 const panel=document.getElementById("cart-panel"),overlay=document.getElementById("cart-overlay");
 function toggleCart(open){panel.classList.toggle("open",open);overlay.classList.toggle("show",open);}
+function toggleCheckout(open){checkoutOverlay.classList.toggle("show",open);if(open)renderCheckoutSummary();}
+function renderCheckoutSummary(){
+ document.getElementById("checkout-summary").innerHTML=cart.map(item=>`<div class="checkout-line"><span>${escapeHTML(item.name)} × ${item.qty}</span><strong>${rupiah(item.price*item.qty)}</strong></div>`).join("")+`<div class="checkout-grand-total"><span>Total pesanan</span><strong>${rupiah(cart.reduce((sum,item)=>sum+item.price*item.qty,0))}</strong></div>`;
+}
 document.getElementById("cart-toggle").addEventListener("click",()=>toggleCart(true));
 document.getElementById("cart-close").addEventListener("click",()=>toggleCart(false));
 overlay.addEventListener("click",()=>toggleCart(false));
 document.getElementById("checkout-button").addEventListener("click",()=>{
  if(!cart.length){alert("Keranjang masih kosong. Pilih produk terlebih dahulu.");return;}
- const orderId="SW-"+Date.now().toString().slice(-7);
- const summary=cart.map(p=>p.name+" x"+p.qty).join("\\n");
- alert("SIMULASI PESANAN BERHASIL\\nNomor: "+orderId+"\\n\\n"+summary+"\\n\\nTotal: "+rupiah(cart.reduce((sum,p)=>sum+p.price*p.qty,0))+"\\n\\nIni hanya simulasi, belum ada pembayaran atau pengiriman sungguhan.");
- cart=[];renderCart();toggleCart(false);
+ toggleCart(false);checkoutStatus.textContent="";toggleCheckout(true);
 });
+document.getElementById("checkout-close").addEventListener("click",()=>toggleCheckout(false));
+checkoutOverlay.addEventListener("click",event=>{if(event.target===checkoutOverlay)toggleCheckout(false);});
+
+checkoutForm.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!cart.length){checkoutStatus.textContent="Keranjang kosong. Silakan pilih produk kembali.";return;}
+ const config=window.SUPABASE_CONFIG||{};
+ if(!config.url||!config.anonKey||config.url.includes("PASTE_")||config.anonKey.includes("PASTE_")){
+  checkoutStatus.textContent="Database belum dihubungkan. Admin perlu mengisi Project URL dan anon key Supabase terlebih dahulu.";
+  return;
+ }
+ const button=document.getElementById("place-order-button");
+ button.disabled=true;button.textContent="Menyimpan pesanan...";
+ checkoutStatus.className="checkout-status";checkoutStatus.textContent="Mengirim pesanan ke database...";
+ const payload={
+  p_customer_name:document.getElementById("customer-name").value.trim(),
+  p_customer_phone:document.getElementById("customer-phone").value.trim(),
+  p_customer_address:document.getElementById("customer-address").value.trim(),
+  p_payment_method:document.getElementById("payment-method").value,
+  p_items:cart.map(item=>({product_id:item.id,quantity:item.qty}))
+ };
+ try{
+  const response=await fetch(config.url.replace(/\/$/,"")+"/rest/v1/rpc/create_stylewear_order",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","apikey":config.anonKey,"Authorization":"Bearer "+config.anonKey},
+   body:JSON.stringify(payload)
+  });
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.message||result.details||"Pesanan gagal disimpan.");
+  checkoutStatus.className="checkout-status success";
+  checkoutStatus.textContent="Pesanan berhasil disimpan! Nomor pesanan: "+result.order_code+". Total: "+rupiah(result.total)+". Status: "+result.status+".";
+  cart=[];renderCart();checkoutForm.reset();
+  button.textContent="Pesanan tersimpan";
+ }catch(error){
+  checkoutStatus.className="checkout-status error";
+  checkoutStatus.textContent="Gagal menyimpan pesanan: "+error.message;
+  button.disabled=false;button.textContent="Coba buat pesanan lagi";
+ }
+});
+
 function loadReviews(){
  const reviews=JSON.parse(localStorage.getItem("stylewear-reviews")||"[]");
  const list=document.getElementById("review-list");
  list.innerHTML=reviews.length?reviews.map(r=>`<article class="review-card"><strong>${escapeHTML(r.name)}</strong><div class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</div><p>${escapeHTML(r.message)}</p></article>`).join(""):'<p class="empty-reviews">Belum ada ulasan. Jadilah yang pertama memberikan masukan.</p>';
 }
-function escapeHTML(value){return value.replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
 document.getElementById("review-form").addEventListener("submit",event=>{
  event.preventDefault();
  const reviews=JSON.parse(localStorage.getItem("stylewear-reviews")||"[]");
