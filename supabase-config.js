@@ -1,7 +1,6 @@
-// Isi dengan Project URL dan anon/publishable key dari Supabase.
-// Aman untuk frontend selama Row Level Security (RLS) dan policy database tetap aktif.
-// JANGAN PERNAH memasukkan service_role key di file ini.
+// Supabase public browser configuration.
+// Publishable key is intended for frontend use. Never add a service_role/secret key here.
 window.SUPABASE_CONFIG = {
-  url: "PASTE_SUPABASE_PROJECT_URL_HERE",
-  anonKey: "PASTE_SUPABASE_ANON_OR_PUBLISHABLE_KEY_HERE"
+  url: "https://euuubh ktydugarigstyi.supabase.co".replace(" ",""),
+  anonKey: "sb_publishable_HRw_JuDvKsWnWzyDectZkg_8nBbMdBG"
 };
