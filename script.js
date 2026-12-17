@@ -1,8 +1,8 @@
 const products = [
- {id:1,name:"Kaos Wrangler Sahara",category:"Kaos",price:null,size:"Konfirmasi ukuran",condition:"Cek kondisi",desc:"Kaos warna abu-abu gelap dengan grafis Wrangler Sahara dan ilustrasi jeep.",image:"images/produk-1.jpg"},
- {id:2,name:"Kaos Donald Duck",category:"Kaos",price:null,size:"Konfirmasi ukuran",condition:"Cek kondisi",desc:"Kaos putih dengan gambar karakter Donald Duck di bagian depan.",image:"images/produk-2.jpg"},
- {id:3,name:"Kaos Cat Hoodie",category:"Kaos",price:null,size:"Konfirmasi ukuran",condition:"Cek kondisi",desc:"Kaos putih dengan ilustrasi kucing mengenakan hoodie.",image:"images/produk-3.jpg"},
- {id:4,name:"Kaos Quiksilver",category:"Kaos",price:null,size:"Konfirmasi ukuran",condition:"Cek kondisi",desc:"Kaos warna biru navy dengan logo Quiksilver kecil di bagian depan.",image:"images/produk-4.jpg"}
+ {id:1,name:"Kaos Wrangler Sahara",category:"Kaos",price:100000,size:"Konfirmasi ukuran",condition:"Cek kondisi",desc:"Kaos warna abu-abu gelap dengan grafis Wrangler Sahara dan ilustrasi jeep.",image:"images/produk-1.jpg"},
+ {id:2,name:"Kaos Donald Duck",category:"Kaos",price:95000,size:"Konfirmasi ukuran",condition:"Cek kondisi",desc:"Kaos putih dengan gambar karakter Donald Duck di bagian depan.",image:"images/produk-2.jpg"},
+ {id:3,name:"Kaos Cat Hoodie",category:"Kaos",price:105000,size:"Konfirmasi ukuran",condition:"Cek kondisi",desc:"Kaos putih dengan ilustrasi kucing mengenakan hoodie.",image:"images/produk-3.jpg"},
+ {id:4,name:"Kaos Quiksilver",category:"Kaos",price:110000,size:"Konfirmasi ukuran",condition:"Cek kondisi",desc:"Kaos warna biru navy dengan logo Quiksilver kecil di bagian depan.",image:"images/produk-4.jpg"}
 ];
 let cart = [];
 const rupiah = value => value == null ? "Konfirmasi harga" : new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(value);
@@ -43,7 +43,7 @@ document.getElementById("checkout-button").addEventListener("click",()=>{
  if(!cart.length){alert("Keranjang masih kosong. Pilih produk terlebih dahulu.");return;}
  const orderId="SW-"+Date.now().toString().slice(-7);
  const summary=cart.map(p=>p.name+" x"+p.qty).join("\\n");
- alert("SIMULASI PERMINTAAN PESANAN\\nNomor: "+orderId+"\\n\\n"+summary+"\\n\\nHarga dan ukuran perlu dikonfirmasi oleh penjual. Ini belum merupakan transaksi atau pembayaran sungguhan.");
+ alert("SIMULASI PESANAN BERHASIL\\nNomor: "+orderId+"\\n\\n"+summary+"\\n\\nTotal: "+rupiah(cart.reduce((sum,p)=>sum+p.price*p.qty,0))+"\\n\\nIni hanya simulasi, belum ada pembayaran atau pengiriman sungguhan.");
  cart=[];renderCart();toggleCart(false);
 });
 function loadReviews(){
